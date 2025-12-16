@@ -2,19 +2,21 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.19.
 
+**Updated to Angular 21.0.5** - Latest stable major version with Angular Material 21.0.3
+
 ## Node.js Version Requirement
 
-⚠️ **Important**: This project requires Node.js version **18.19.1+, 20.11.1+, or 22.11+**. 
+⚠️ **Important**: This project requires Node.js version **20.19.0+, 22.12.0+, or 24.0.0+**. 
 
-Currently detected Node.js version 23.10.0 is not supported by Angular. Please switch to a supported LTS version.
+Currently detected Node.js version 23.10.0 is not supported by Angular 21. Please switch to a supported LTS version.
 
 ### Switching Node.js Version
 
 If you have `nvm` (Node Version Manager) installed:
 
 ```bash
-nvm install 22.11.0
-nvm use 22.11.0
+nvm install 22.12.0
+nvm use 22.12.0
 ```
 
 Or simply use the `.nvmrc` file:
