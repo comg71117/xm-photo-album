@@ -10,7 +10,6 @@ import { IPhoto } from '../../../../shared/model/photo.interface';
 
 @Component({
   selector: 'xm-image-view',
-  standalone: true,
   imports: [
     CommonModule,
     MatButtonModule,

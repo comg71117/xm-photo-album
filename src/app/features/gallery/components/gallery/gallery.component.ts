@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ListViewComponent } from '../list-view/list-view.component';
@@ -18,6 +18,9 @@ export class GalleryComponent implements OnInit {
   // Expose the photos signal from the service
   photos = this.photoService.getPhotosSignal();
 
+  // Loading state
+  isLoading = signal<boolean>(false);
+
   ngOnInit(): void {
     // Always fetch initial photos on load (no localStorage check)
     this.loadPhotos();
@@ -27,12 +30,15 @@ export class GalleryComponent implements OnInit {
    * Load more photos from the API
    */
   loadPhotos(): void {
+    this.isLoading.set(true);
     this.photoService.fetchRandomPhotos(12).subscribe({
       next: (photos) => {
         console.log(`Loaded ${photos.length} new photos`);
+        this.isLoading.set(false);
       },
       error: (error) => {
         console.error('Error loading photos:', error);
+        this.isLoading.set(false);
       }
     });
   }

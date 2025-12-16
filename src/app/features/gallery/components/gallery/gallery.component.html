@@ -2,6 +2,7 @@
   <h2>All Photos</h2>
   <xm-list-view
     [photos]="photos()"
+    [isLoading]="isLoading()"
     (loadMore)="onLoadMore()"
     (photoClick)="onPhotoClick($event)"
   />

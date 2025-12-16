@@ -13,7 +13,14 @@
     }
   </div>
 
-  @if (showLoadMore()) {
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="loading-text">Loading photos...</p>
+    </div>
+  }
+
+  @if (showLoadMore() && !isLoading()) {
     <div class="load-more-container">
       <button
         mat-raised-button

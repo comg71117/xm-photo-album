@@ -50,6 +50,19 @@
   padding: $spacing-xl 0;
 }
 
+.loading-container {
+  @include flex-center;
+  @include flex-column;
+  padding: $spacing-xl 0;
+  gap: $spacing-md;
+}
+
+.loading-text {
+  color: $color-text-secondary;
+  font-size: 1rem;
+  margin: 0;
+}
+
 .load-more-button {
   padding: $spacing-md $spacing-xl;
   font-size: 1rem;

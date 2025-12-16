@@ -1,7 +1,7 @@
 <div class="image-view-container">
   @if (isLoading()) {
     <div class="loading-container">
-      <mat-spinner></mat-spinner>
+      <mat-spinner diameter="50"></mat-spinner>
       <p>Loading photo...</p>
     </div>
   } @else if (error()) {
@@ -30,7 +30,7 @@
       <div class="image-actions">
         <button mat-raised-button color="warn" (click)="removeFromFavorites()">
           <mat-icon>delete</mat-icon>
-          Remove from Favorites
+          Remove from favorites
         </button>
       </div>
     </div>
