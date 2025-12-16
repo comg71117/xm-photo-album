@@ -1,0 +1,46 @@
+@import '../../../../../assets/styles';
+
+.app-header {
+  @include flex-center;
+}
+
+.header-content {
+  display: flex;
+  width: 100%;
+  max-width: $container-max-width;
+}
+
+.header-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.header-nav {
+  display: flex;
+  gap: $spacing-lg;
+  justify-content: center;
+  min-width: 100%;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: $color-text-secondary;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-sm;
+  @include transition(color, 0.2s, ease);
+  @include transition(background-color, 0.2s, ease);
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  &.active {
+    color: #1976d2;
+    background-color: rgba(25, 118, 210, 0.08);
+  }
+}

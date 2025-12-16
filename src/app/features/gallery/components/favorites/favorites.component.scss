@@ -1,0 +1,34 @@
+@import '../../../../../assets/styles.scss';
+
+.favorites-container {
+  @include container;
+  padding: $spacing-xl;
+
+  h2 {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-bottom: $spacing-lg;
+    color: $color-text-primary;
+  }
+}
+
+.empty-state {
+  @include flex-center;
+  @include flex-column;
+  padding: $spacing-xxl;
+  text-align: center;
+  gap: $spacing-md;
+}
+
+.empty-message {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: $color-text-primary;
+  margin: 0;
+}
+
+.empty-hint {
+  font-size: 1rem;
+  color: $color-text-secondary;
+  margin: 0;
+}

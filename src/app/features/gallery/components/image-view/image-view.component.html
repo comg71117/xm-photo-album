@@ -1,0 +1,38 @@
+<div class="image-view-container">
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading photo...</p>
+    </div>
+  } @else if (error()) {
+    <mat-card class="error-card">
+      <mat-card-content>
+        <mat-icon color="warn">error</mat-icon>
+        <p>{{ error() }}</p>
+        <button mat-raised-button color="primary" (click)="removeFromFavorites()">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Favorites
+        </button>
+      </mat-card-content>
+    </mat-card>
+  } @else if (photo()) {
+    <div class="image-view">
+      <div class="image-content">
+        <mat-card class="image-card">
+          <img
+            [src]="photo()!.url"
+            [alt]="'Photo ' + photo()!.id"
+            class="photo-image"
+          />
+        </mat-card>
+      </div>
+
+      <div class="image-actions">
+        <button mat-raised-button color="warn" (click)="removeFromFavorites()">
+          <mat-icon>delete</mat-icon>
+          Remove from favorites
+        </button>
+      </div>
+    </div>
+  }
+</div>

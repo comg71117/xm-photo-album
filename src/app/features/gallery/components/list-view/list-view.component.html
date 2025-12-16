@@ -1,0 +1,36 @@
+<div class="list-view-container">
+  <div class="photo-grid">
+    @for (photo of photos(); track trackByPhotoId($index, photo)) {
+      <mat-card class="photo-card" (click)="onPhotoClick(photo.id)">
+        <img
+          mat-card-image
+          [src]="photo.url"
+          [alt]="'Photo ' + photo.id"
+          class="photo-image"
+          loading="lazy"
+        />
+      </mat-card>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p class="loading-text">Loading photos...</p>
+    </div>
+  }
+
+  @if (showLoadMore() && !isLoading()) {
+    <div class="load-more-container">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="onLoadMore()"
+        class="load-more-button"
+      >
+        <mat-icon>add_photo_alternate</mat-icon>
+        Load More Photos
+      </button>
+    </div>
+  }
+</div>
