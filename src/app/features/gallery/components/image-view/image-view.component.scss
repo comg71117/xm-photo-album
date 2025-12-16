@@ -1,0 +1,114 @@
+@import '../../../../../assets/styles.scss';
+
+.image-view-container {
+  @include container;
+  padding: $spacing-xl $spacing-lg;
+  min-height: calc(100vh - 200px);
+}
+
+.loading-container {
+  @include flex-center;
+  @include flex-column;
+  gap: $spacing-lg;
+  padding: $spacing-xxl;
+  color: $color-text-secondary;
+
+  p {
+    margin-top: $spacing-md;
+    font-size: 1rem;
+  }
+}
+
+.error-card {
+  @include card;
+  max-width: 500px;
+  margin: $spacing-xxl auto;
+  text-align: center;
+
+  mat-card-content {
+    @include flex-center;
+    @include flex-column;
+    gap: $spacing-lg;
+    padding: $spacing-xl;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+    }
+
+    p {
+      color: $color-text-primary;
+      font-size: 1rem;
+      margin: 0;
+    }
+  }
+}
+
+.image-view {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+}
+
+.image-header {
+  @include flex-between;
+  padding: $spacing-md 0;
+  border-bottom: 1px solid $color-border;
+
+  h2 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: $color-text-primary;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+}
+
+.image-content {
+  @include flex-center;
+  padding: $spacing-lg 0;
+}
+
+.image-card {
+  @include card;
+  max-width: 800px;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+
+  @include respond-to(md) {
+    max-width: 1000px;
+  }
+}
+
+.photo-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  background-color: $color-background;
+  max-height: 70vh;
+
+  @include respond-to(md) {
+    max-height: 80vh;
+  }
+}
+
+.image-actions {
+  @include flex-center;
+  padding: $spacing-lg 0;
+  gap: $spacing-md;
+
+  button {
+    mat-icon {
+      margin-right: $spacing-sm;
+    }
+  }
+}

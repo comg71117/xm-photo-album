@@ -6,7 +6,7 @@
 }
 
 .photo-grid {
-  @include grid-responsive(1, 2, 4, $spacing-lg);
+  @include grid-responsive(1, 2, 3, $spacing-lg);
   margin-bottom: $spacing-xl;
 
   @include respond-to(sm) {
@@ -19,10 +19,19 @@
   @include transition(transform, 0.3s, ease);
   overflow: hidden;
   padding: 0;
+  cursor: pointer;
 
   &:hover {
     transform: translateY(-4px);
     box-shadow: $shadow-md;
+
+    .photo-image {
+      transform: scale(1.05);
+    }
+  }
+
+  &:active {
+    transform: translateY(-2px);
   }
 }
 
@@ -33,6 +42,7 @@
   @include aspect-ratio(1, 1);
   object-fit: cover;
   background-color: $color-border;
+  @include transition(transform, 0.3s, ease);
 }
 
 mat-card-content {
@@ -65,4 +75,3 @@ mat-card-content {
     margin-right: $spacing-sm;
   }
 }
-

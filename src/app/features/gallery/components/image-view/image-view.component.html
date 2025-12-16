@@ -1,0 +1,53 @@
+<div class="image-view-container">
+  @if (isLoading()) {
+    <div class="loading-container">
+      <mat-spinner></mat-spinner>
+      <p>Loading photo...</p>
+    </div>
+  } @else if (error()) {
+    <mat-card class="error-card">
+      <mat-card-content>
+        <mat-icon color="warn">error</mat-icon>
+        <p>{{ error() }}</p>
+        <button mat-raised-button color="primary" (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Gallery
+        </button>
+      </mat-card-content>
+    </mat-card>
+  } @else if (photo()) {
+    <div class="image-view">
+      <div class="image-header">
+        <button mat-icon-button (click)="goBack()" aria-label="Back to gallery">
+          <mat-icon>arrow_back</mat-icon>
+        </button>
+        <h2>Photo {{ photo()!.id }}</h2>
+        <button
+          mat-icon-button
+          color="primary"
+          (click)="toggleFavorite()"
+          [attr.aria-label]="photo()!.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
+        >
+          <mat-icon>{{ photo()!.isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
+        </button>
+      </div>
+
+      <div class="image-content">
+        <mat-card class="image-card">
+          <img
+            [src]="photo()!.url"
+            [alt]="'Photo ' + photo()!.id"
+            class="photo-image"
+          />
+        </mat-card>
+      </div>
+
+      <div class="image-actions">
+        <button mat-raised-button color="primary" (click)="goBack()">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Gallery
+        </button>
+      </div>
+    </div>
+  }
+</div>

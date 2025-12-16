@@ -1,7 +1,7 @@
 <div class="list-view-container">
   <div class="photo-grid">
     @for (photo of photos(); track trackByPhotoId($index, photo)) {
-      <mat-card class="photo-card">
+      <mat-card class="photo-card" (click)="onPhotoClick(photo.id)">
         <img
           mat-card-image
           [src]="photo.url"
@@ -14,6 +14,7 @@
             <button
               mat-icon-button
               color="primary"
+              (click)="$event.stopPropagation()"
               [attr.aria-label]="photo.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
             >
               <mat-icon>{{ photo.isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
