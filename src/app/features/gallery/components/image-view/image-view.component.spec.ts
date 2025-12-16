@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ImageViewComponent } from './image-view.component';
 import { PhotoService } from '../../services/photo.service';
 import { ActivatedRoute, Router } from '@angular/router';
-import { of, throwError } from 'rxjs';
+import { of, throwError, Observable } from 'rxjs';
 import { IPhoto } from '../../../../shared/model/photo.interface';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -87,32 +87,39 @@ describe('ImageViewComponent', () => {
     expect(component.isLoading()).toBe(false);
   });
 
-  it('should navigate back to gallery when goBack is called', () => {
+  it('should remove from favorites and navigate to favorites page', () => {
     fixture.detectChanges();
+    component.photo.set(mockPhoto);
 
-    component.goBack();
-
-    expect(router.navigate).toHaveBeenCalledWith(['/']);
-  });
-
-  it('should toggle favorite status', () => {
-    fixture.detectChanges();
-
-    const initialFavoriteStatus = component.photo()!.isFavorite;
-    component.toggleFavorite();
+    component.removeFromFavorites();
 
     expect(photoService.toggleFavorite).toHaveBeenCalledWith('123');
-    expect(component.photo()!.isFavorite).toBe(!initialFavoriteStatus);
+    expect(router.navigate).toHaveBeenCalledWith(['/favorites']);
+  });
+
+  it('should not remove from favorites if photo is null', () => {
+    fixture.detectChanges();
+    component.photo.set(null);
+
+    component.removeFromFavorites();
+
+    expect(photoService.toggleFavorite).not.toHaveBeenCalled();
+    expect(router.navigate).not.toHaveBeenCalled();
   });
 
   it('should show loading spinner while loading', () => {
-    component.isLoading.set(true);
-    fixture.detectChanges();
+    // Create a never-completing observable to keep loading state true
+    photoService.fetchPhotoById.and.returnValue(new Observable(() => {}));
 
-    const compiled = fixture.nativeElement as HTMLElement;
+    const freshFixture = TestBed.createComponent(ImageViewComponent);
+    const freshComponent = freshFixture.componentInstance;
+    freshFixture.detectChanges(); // This triggers ngOnInit which starts loading
+
+    const compiled = freshFixture.nativeElement as HTMLElement;
     const spinner = compiled.querySelector('mat-spinner');
 
     expect(spinner).toBeTruthy();
+    expect(freshComponent.isLoading()).toBe(true);
   });
 
   it('should display photo when loaded', () => {
@@ -126,23 +133,18 @@ describe('ImageViewComponent', () => {
   });
 
   it('should display error message when error occurs', () => {
-    component.error.set('Test error message');
-    component.isLoading.set(false);
-    fixture.detectChanges();
+    // Make fetchPhotoById return an error
+    photoService.fetchPhotoById.and.returnValue(
+      throwError(() => new Error('Test error'))
+    );
 
-    const compiled = fixture.nativeElement as HTMLElement;
+    const freshFixture = TestBed.createComponent(ImageViewComponent);
+    const freshComponent = freshFixture.componentInstance;
+    freshFixture.detectChanges(); // ngOnInit runs and gets the error
+
+    const compiled = freshFixture.nativeElement as HTMLElement;
     const errorText = compiled.querySelector('.error-card p');
 
-    expect(errorText?.textContent).toContain('Test error message');
-  });
-
-  it('should display correct favorite icon based on status', () => {
-    component.photo.set({ ...mockPhoto, isFavorite: true });
-    fixture.detectChanges();
-
-    const compiled = fixture.nativeElement as HTMLElement;
-    const favoriteIcon = compiled.querySelector('.image-header button:last-child mat-icon');
-
-    expect(favoriteIcon?.textContent).toContain('favorite');
+    expect(errorText?.textContent).toContain('Failed to load photo');
   });
 });

@@ -108,14 +108,10 @@ describe('PhotoService', () => {
 
     localStorage.setItem('photo_favorites', JSON.stringify(mockFavorites));
 
-    // Create a new service instance to trigger loadFavorites
-    const testBed = TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [PhotoService]
-    });
-    const newService = testBed.inject(PhotoService);
+    // Access private method to simulate initialization
+    service['loadFavorites']();
 
-    const favorites = newService.getFavoritesSignal()();
+    const favorites = service.getFavoritesSignal()();
     expect(favorites.length).toBe(1);
     expect(favorites[0].id).toBe('789');
   });

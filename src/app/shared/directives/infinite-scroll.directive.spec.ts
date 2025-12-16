@@ -4,6 +4,8 @@ import { By } from '@angular/platform-browser';
 import { InfiniteScrollDirective } from './infinite-scroll.directive';
 
 @Component({
+  standalone: true,
+  imports: [InfiniteScrollDirective],
   template: `
     <div 
       infiniteScroll 
@@ -32,8 +34,7 @@ describe('InfiniteScrollDirective', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InfiniteScrollDirective],
-      declarations: [TestComponent]
+      imports: [TestComponent]
     }).compileComponents();
 
     fixture = TestBed.createComponent(TestComponent);
@@ -66,4 +67,3 @@ describe('InfiniteScrollDirective', () => {
     expect(component.scrolledCalled).toBe(false);
   });
 });
-

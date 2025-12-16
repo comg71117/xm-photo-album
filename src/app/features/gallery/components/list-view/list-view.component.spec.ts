@@ -110,10 +110,63 @@ describe('ListViewComponent', () => {
     expect(loadMoreButton).toBeFalsy();
   });
 
-  it('should show load more button by default', () => {
+  it('should show load more button when showLoadMore is true', () => {
+    fixture.componentRef.setInput('showLoadMore', true);
+    fixture.detectChanges();
+
     const compiled = fixture.nativeElement as HTMLElement;
     const loadMoreButton = compiled.querySelector('.load-more-button');
 
     expect(loadMoreButton).toBeTruthy();
+  });
+
+  it('should display loading spinner when isLoading is true', () => {
+    fixture.componentRef.setInput('isLoading', true);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const spinner = compiled.querySelector('mat-spinner');
+    const loadingText = compiled.querySelector('.loading-text');
+
+    expect(spinner).toBeTruthy();
+    expect(loadingText?.textContent).toContain('Loading photos');
+  });
+
+  it('should hide loading spinner when isLoading is false', () => {
+    fixture.componentRef.setInput('isLoading', false);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const spinner = compiled.querySelector('mat-spinner');
+
+    expect(spinner).toBeFalsy();
+  });
+
+  it('should hide load more button when loading', () => {
+    fixture.componentRef.setInput('isLoading', true);
+    fixture.componentRef.setInput('showLoadMore', true);
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    const loadMoreButton = compiled.querySelector('.load-more-button');
+
+    expect(loadMoreButton).toBeFalsy();
+  });
+
+  it('should display images with lazy loading attribute', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const images = compiled.querySelectorAll('img');
+
+    images.forEach(img => {
+      expect(img.getAttribute('loading')).toBe('lazy');
+    });
+  });
+
+  it('should have proper alt text for accessibility', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const firstImage = compiled.querySelector('img') as HTMLImageElement;
+
+    expect(firstImage.alt).toContain('Photo');
+    expect(firstImage.alt).toContain('1');
   });
 });
