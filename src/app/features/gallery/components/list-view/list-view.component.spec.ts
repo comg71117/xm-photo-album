@@ -2,12 +2,10 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ListViewComponent } from './list-view.component';
 import { IPhoto } from '../../../../shared/model/photo.interface';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
-import { Router } from '@angular/router';
 
 describe('ListViewComponent', () => {
   let component: ListViewComponent;
   let fixture: ComponentFixture<ListViewComponent>;
-  let router: jasmine.SpyObj<Router>;
 
   const mockPhotos: IPhoto[] = [
     { id: '1', url: 'https://picsum.photos/id/1/300/300', isFavorite: false },
@@ -16,17 +14,11 @@ describe('ListViewComponent', () => {
   ];
 
   beforeEach(async () => {
-    const routerSpy = jasmine.createSpyObj('Router', ['navigate']);
-
     await TestBed.configureTestingModule({
-      imports: [ListViewComponent, NoopAnimationsModule],
-      providers: [
-        { provide: Router, useValue: routerSpy }
-      ]
+      imports: [ListViewComponent, NoopAnimationsModule]
     })
     .compileComponents();
 
-    router = TestBed.inject(Router) as jasmine.SpyObj<Router>;
     fixture = TestBed.createComponent(ListViewComponent);
     component = fixture.componentInstance;
 
@@ -59,13 +51,19 @@ describe('ListViewComponent', () => {
     expect(emitted).toBe(true);
   });
 
-  it('should navigate to photo detail when photo card is clicked', () => {
+  it('should emit photoClick event when photo card is clicked', () => {
+    let emittedPhotoId: string | undefined;
+
+    fixture.componentRef.instance.photoClick.subscribe((photoId) => {
+      emittedPhotoId = photoId;
+    });
+
     const photoCards = fixture.nativeElement.querySelectorAll('.photo-card');
     const firstCard = photoCards[0] as HTMLElement;
 
     firstCard.click();
 
-    expect(router.navigate).toHaveBeenCalledWith(['/gallery', '1']);
+    expect(emittedPhotoId).toBe('1');
   });
 
   it('should call onPhotoClick with correct photo ID', () => {
@@ -87,18 +85,6 @@ describe('ListViewComponent', () => {
     expect(result).toBe(photo.id);
   });
 
-  it('should display favorite icon based on isFavorite property', () => {
-    const compiled = fixture.nativeElement as HTMLElement;
-    const icons = compiled.querySelectorAll('mat-icon');
-
-    // Find the favorite icons (excluding the load more icon)
-    const favoriteIcons = Array.from(icons).filter(icon =>
-      icon.textContent?.includes('favorite')
-    );
-
-    expect(favoriteIcons.length).toBeGreaterThan(0);
-  });
-
   it('should update when photos signal changes', () => {
     const newPhotos: IPhoto[] = [
       ...mockPhotos,
@@ -114,16 +100,20 @@ describe('ListViewComponent', () => {
     expect(photoCards.length).toBe(newPhotos.length);
   });
 
-  it('should stop event propagation when favorite button is clicked', () => {
+  it('should hide load more button when showLoadMore is false', () => {
+    fixture.componentRef.setInput('showLoadMore', false);
+    fixture.detectChanges();
+
     const compiled = fixture.nativeElement as HTMLElement;
-    const favoriteButton = compiled.querySelector('.photo-actions button') as HTMLButtonElement;
+    const loadMoreButton = compiled.querySelector('.load-more-button');
 
-    const clickEvent = new MouseEvent('click', { bubbles: true });
-    spyOn(clickEvent, 'stopPropagation');
+    expect(loadMoreButton).toBeFalsy();
+  });
 
-    favoriteButton.dispatchEvent(clickEvent);
+  it('should show load more button by default', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+    const loadMoreButton = compiled.querySelector('.load-more-button');
 
-    // The stopPropagation is called in the template, so we just verify the button exists
-    expect(favoriteButton).toBeTruthy();
+    expect(loadMoreButton).toBeTruthy();
   });
 });

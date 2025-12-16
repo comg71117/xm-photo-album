@@ -9,32 +9,21 @@
           class="photo-image"
           loading="lazy"
         />
-        <mat-card-content>
-          <div class="photo-actions">
-            <button
-              mat-icon-button
-              color="primary"
-              (click)="$event.stopPropagation()"
-              [attr.aria-label]="photo.isFavorite ? 'Remove from favorites' : 'Add to favorites'"
-            >
-              <mat-icon>{{ photo.isFavorite ? 'favorite' : 'favorite_border' }}</mat-icon>
-            </button>
-            <span class="photo-id">ID: {{ photo.id }}</span>
-          </div>
-        </mat-card-content>
       </mat-card>
     }
   </div>
 
-  <div class="load-more-container">
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="onLoadMore()"
-      class="load-more-button"
-    >
-      <mat-icon>add_photo_alternate</mat-icon>
-      Load More Photos
-    </button>
-  </div>
+  @if (showLoadMore()) {
+    <div class="load-more-container">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="onLoadMore()"
+        class="load-more-button"
+      >
+        <mat-icon>add_photo_alternate</mat-icon>
+        Load More Photos
+      </button>
+    </div>
+  }
 </div>

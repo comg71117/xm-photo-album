@@ -45,22 +45,6 @@
   @include transition(transform, 0.3s, ease);
 }
 
-mat-card-content {
-  padding: $spacing-md;
-}
-
-.photo-actions {
-  @include flex-between;
-  align-items: center;
-  gap: $spacing-sm;
-}
-
-.photo-id {
-  font-size: 0.875rem;
-  color: $color-text-secondary;
-  font-weight: 500;
-}
-
 .load-more-container {
   @include flex-center;
   padding: $spacing-xl 0;

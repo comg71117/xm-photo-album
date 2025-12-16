@@ -20,7 +20,8 @@ describe('GalleryComponent', () => {
   beforeEach(async () => {
     const photoServiceSpy = jasmine.createSpyObj('PhotoService', [
       'fetchRandomPhotos',
-      'getPhotosSignal'
+      'getPhotosSignal',
+      'toggleFavorite'
     ]);
 
     // Create a signal that returns empty array initially
@@ -45,25 +46,10 @@ describe('GalleryComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should fetch photos on ngOnInit when gallery is empty', () => {
+  it('should fetch photos on ngOnInit', () => {
     fixture.detectChanges(); // Triggers ngOnInit
 
     expect(photoService.fetchRandomPhotos).toHaveBeenCalledWith(12);
-  });
-
-  it('should not fetch photos on ngOnInit when gallery already has photos', () => {
-    // Setup: Create a signal with existing photos
-    const photosSignal = signal<IPhoto[]>(mockPhotos);
-    photoService.getPhotosSignal.and.returnValue(photosSignal.asReadonly());
-
-    // Recreate component with photos already present
-    fixture = TestBed.createComponent(GalleryComponent);
-    component = fixture.componentInstance;
-    photoService.fetchRandomPhotos.calls.reset();
-
-    fixture.detectChanges(); // Triggers ngOnInit
-
-    expect(photoService.fetchRandomPhotos).not.toHaveBeenCalled();
   });
 
   it('should call getPhotosSignal from PhotoService', () => {
@@ -99,6 +85,33 @@ describe('GalleryComponent', () => {
     component.onLoadMore();
 
     expect(photoService.fetchRandomPhotos).toHaveBeenCalledWith(12);
+  });
+
+  it('should toggle favorite when photo is clicked', () => {
+    const photosSignal = signal<IPhoto[]>(mockPhotos);
+    photoService.getPhotosSignal.and.returnValue(photosSignal.asReadonly());
+
+    fixture = TestBed.createComponent(GalleryComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    component.onPhotoClick('1');
+
+    expect(photoService.toggleFavorite).toHaveBeenCalledWith('1');
+  });
+
+  it('should log message when photo is clicked', () => {
+    const logSpy = spyOn(console, 'log');
+    const photosSignal = signal<IPhoto[]>(mockPhotos);
+    photoService.getPhotosSignal.and.returnValue(photosSignal.asReadonly());
+
+    fixture = TestBed.createComponent(GalleryComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+
+    component.onPhotoClick('1');
+
+    expect(logSpy).toHaveBeenCalledWith('Photo 1 toggled as favorite');
   });
 
   it('should handle errors when fetching photos', () => {
@@ -146,4 +159,3 @@ describe('GalleryComponent', () => {
     expect(listView).toBeTruthy();
   });
 });
-

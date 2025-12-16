@@ -1,26 +1,26 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ListViewComponent } from '../list-view/list-view.component';
 import { PhotoService } from '../../services/photo.service';
 
 @Component({
   selector: 'xm-gallery',
   standalone: true,
-  imports: [CommonModule, ListViewComponent],
+  imports: [CommonModule, ListViewComponent, MatSnackBarModule],
   templateUrl: './gallery.component.html',
   styleUrls: ['./gallery.component.scss']
 })
 export class GalleryComponent implements OnInit {
   private photoService = inject(PhotoService);
+  private snackBar = inject(MatSnackBar);
 
   // Expose the photos signal from the service
   photos = this.photoService.getPhotosSignal();
 
   ngOnInit(): void {
-    // Fetch initial photos if the gallery is empty
-    if (this.photos().length === 0) {
-      this.loadPhotos();
-    }
+    // Always fetch initial photos on load (no localStorage check)
+    this.loadPhotos();
   }
 
   /**
@@ -42,6 +42,18 @@ export class GalleryComponent implements OnInit {
    */
   onLoadMore(): void {
     this.loadPhotos();
+  }
+
+  /**
+   * Handle photo click - add to favorites in gallery view
+   */
+  onPhotoClick(photoId: string): void {
+    this.photoService.toggleFavorite(photoId);
+    this.snackBar.open('Photo added to favorites', 'Close', {
+      duration: 3000,
+      horizontalPosition: 'center',
+      verticalPosition: 'bottom'
+    });
   }
 
   /**

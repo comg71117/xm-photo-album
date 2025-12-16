@@ -66,7 +66,7 @@ export class ImageViewComponent implements OnInit {
    * Navigate back to gallery
    */
   goBack(): void {
-    this.router.navigate(['/gallery']);
+    this.router.navigate(['/']);
   }
 
   /**

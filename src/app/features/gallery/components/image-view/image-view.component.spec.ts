@@ -92,7 +92,7 @@ describe('ImageViewComponent', () => {
 
     component.goBack();
 
-    expect(router.navigate).toHaveBeenCalledWith(['/gallery']);
+    expect(router.navigate).toHaveBeenCalledWith(['/']);
   });
 
   it('should toggle favorite status', () => {

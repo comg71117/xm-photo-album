@@ -1,7 +1,16 @@
 <div class="favorites-container">
   <h2>Favorite Photos</h2>
-  <div class="favorites-grid">
-    <!-- Favorite photos grid will go here -->
-  </div>
-</div>
 
+  @if (favorites().length === 0) {
+    <div class="empty-state">
+      <p class="empty-message">No favorite photos yet.</p>
+      <p class="empty-hint">Browse the gallery and click on photos to add them to favorites!</p>
+    </div>
+  } @else {
+    <xm-list-view
+      [photos]="favorites()"
+      [showLoadMore]="false"
+      (photoClick)="onPhotoClick($event)"
+    />
+  }
+</div>

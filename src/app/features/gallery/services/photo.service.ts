@@ -10,7 +10,6 @@ import { IPhoto } from '../../../shared/model/photo.interface';
 export class PhotoService {
   private readonly PICSUM_BASE_URL = 'https://picsum.photos';
   private readonly STORAGE_KEY = 'photo_favorites';
-  private readonly PHOTOS_KEY = 'photo_gallery';
   private readonly IMAGE_WIDTH = 300;
   private readonly IMAGE_HEIGHT = 300;
 
@@ -28,7 +27,6 @@ export class PhotoService {
 
   constructor(private http: HttpClient) {
     this.loadFavorites();
-    this.loadPhotos();
   }
 
   /**
@@ -170,7 +168,7 @@ export class PhotoService {
   }
 
   /**
-   * Add photos to the gallery
+   * Add photos to the gallery (in-memory only, no persistence)
    */
   private addPhotos(photos: IPhoto[]): void {
     const currentPhotos = this.photosSignal();
@@ -181,7 +179,6 @@ export class PhotoService {
     const updatedPhotos = [...currentPhotos, ...uniquePhotos];
     this.photosSignal.set(updatedPhotos);
     this.photosSubject.next(updatedPhotos);
-    this.savePhotos(updatedPhotos);
   }
 
   /**
@@ -197,9 +194,8 @@ export class PhotoService {
 
     this.photosSignal.set(updatedPhotos);
     this.photosSubject.next(updatedPhotos);
-    this.savePhotos(updatedPhotos);
 
-    // Update favorites list
+    // Update favorites list and persist to localStorage
     const favorites = updatedPhotos.filter(p => p.isFavorite);
     this.favoritesSignal.set(favorites);
     this.favoritesSubject.next(favorites);
@@ -241,33 +237,6 @@ export class PhotoService {
   }
 
   /**
-   * Load photos from localStorage
-   */
-  private loadPhotos(): void {
-    try {
-      const stored = localStorage.getItem(this.PHOTOS_KEY);
-      if (stored) {
-        const photos: IPhoto[] = JSON.parse(stored);
-        this.photosSignal.set(photos);
-        this.photosSubject.next(photos);
-      }
-    } catch (error) {
-      console.error('Error loading photos from localStorage:', error);
-    }
-  }
-
-  /**
-   * Save photos to localStorage
-   */
-  private savePhotos(photos: IPhoto[]): void {
-    try {
-      localStorage.setItem(this.PHOTOS_KEY, JSON.stringify(photos));
-    } catch (error) {
-      console.error('Error saving photos to localStorage:', error);
-    }
-  }
-
-  /**
    * Get random delay between 200-300ms
    */
   private getRandomDelay(): number {
@@ -282,16 +251,15 @@ export class PhotoService {
   }
 
   /**
-   * Clear all photos
+   * Clear all photos from memory
    */
   clearAllPhotos(): void {
     this.photosSignal.set([]);
     this.photosSubject.next([]);
-    localStorage.removeItem(this.PHOTOS_KEY);
   }
 
   /**
-   * Clear all favorites
+   * Clear all favorites from memory and localStorage
    */
   clearAllFavorites(): void {
     const photos = this.photosSignal();
@@ -299,7 +267,6 @@ export class PhotoService {
 
     this.photosSignal.set(updatedPhotos);
     this.photosSubject.next(updatedPhotos);
-    this.savePhotos(updatedPhotos);
 
     this.favoritesSignal.set([]);
     this.favoritesSubject.next([]);
