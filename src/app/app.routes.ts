@@ -8,10 +8,10 @@ export const routes: Routes = [
   },
   {
     path: 'gallery',
-    loadComponent: () => import('./features/gallery/gallery.component').then(m => m.GalleryComponent)
+    loadComponent: () => import('./features/gallery/components/gallery/gallery.component').then(m => m.GalleryComponent)
   },
   {
     path: 'favorites',
-    loadComponent: () => import('./features/gallery/favorites.component').then(m => m.FavoritesComponent)
+    loadComponent: () => import('./features/gallery/components/favorites/favorites.component').then(m => m.FavoritesComponent)
   }
 ];
