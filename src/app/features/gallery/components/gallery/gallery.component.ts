@@ -4,11 +4,12 @@ import { CommonModule } from '@angular/common';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { ListViewComponent } from '../list-view/list-view.component';
 import { PhotoService } from '../../services/photo.service';
+import { InfiniteScrollDirective } from '../../../../shared/directives/infinite-scroll.directive';
 
 @Component({
   selector: 'xm-gallery',
   standalone: true,
-  imports: [CommonModule, ListViewComponent, MatSnackBarModule],
+  imports: [CommonModule, ListViewComponent, MatSnackBarModule, InfiniteScrollDirective],
   templateUrl: './gallery.component.html',
   styleUrls: ['./gallery.component.scss']
 })
@@ -64,5 +65,15 @@ export class GalleryComponent implements OnInit {
       horizontalPosition: 'center',
       verticalPosition: 'bottom'
     });
+  }
+
+  /**
+   * Handle infinite scroll event
+   */
+  onScrolled(): void {
+    // Only load more if not already loading
+    if (!this.isLoading()) {
+      this.loadPhotos();
+    }
   }
 }

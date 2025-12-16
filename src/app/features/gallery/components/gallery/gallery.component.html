@@ -1,9 +1,9 @@
-<div class="gallery-container">
+<div class="gallery-container" infiniteScroll (scrolled)="onScrolled()" [scrollEnabled]="!isLoading()">
   <h2>All Photos</h2>
   <xm-list-view
     [photos]="photos()"
     [isLoading]="isLoading()"
-    (loadMore)="onLoadMore()"
+    [showLoadMore]="false"
     (photoClick)="onPhotoClick($event)"
   />
 </div>
