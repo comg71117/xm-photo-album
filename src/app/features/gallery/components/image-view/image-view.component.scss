@@ -51,25 +51,6 @@
   gap: $spacing-lg;
 }
 
-.image-header {
-  @include flex-between;
-  padding: $spacing-md 0;
-  border-bottom: 1px solid $color-border;
-
-  h2 {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: $color-text-primary;
-    margin: 0;
-    flex: 1;
-    text-align: center;
-  }
-
-  button {
-    flex-shrink: 0;
-  }
-}
-
 .image-content {
   @include flex-center;
   padding: $spacing-lg 0;
@@ -107,8 +88,12 @@
   gap: $spacing-md;
 
   button {
+    width: auto;
+    min-width: auto;
+    padding: $spacing-sm $spacing-lg;
+
     mat-icon {
-      margin-right: $spacing-sm;
+      margin-right: $spacing-xs;
     }
   }
 }

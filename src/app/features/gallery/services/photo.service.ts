@@ -12,6 +12,7 @@ export class PhotoService {
   private readonly STORAGE_KEY = 'photo_favorites';
   private readonly IMAGE_WIDTH = 300;
   private readonly IMAGE_HEIGHT = 300;
+  private readonly FALLBACK_PHOTOS_TO_LOAD = 300;
 
   // Signal-based state for reactivity
   private photosSignal = signal<IPhoto[]>([]);
@@ -100,7 +101,7 @@ export class PhotoService {
   /**
    * Fetch multiple random photos
    */
-  fetchRandomPhotos(count: number = 10): Observable<IPhoto[]> {
+  fetchRandomPhotos(count: number = this.FALLBACK_PHOTOS_TO_LOAD): Observable<IPhoto[]> {
     const photoRequests: Observable<IPhoto>[] = [];
 
     for (let i = 0; i < count; i++) {
@@ -240,7 +241,7 @@ export class PhotoService {
    * Get random delay between 200-300ms
    */
   private getRandomDelay(): number {
-    return Math.floor(Math.random() * (300 - 200 + 1)) + 200;
+    return Math.floor(Math.random() * (300 - 200)) + 200;
   }
 
   /**
@@ -248,28 +249,5 @@ export class PhotoService {
    */
   private generateFallbackId(): string {
     return `photo_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-  }
-
-  /**
-   * Clear all photos from memory
-   */
-  clearAllPhotos(): void {
-    this.photosSignal.set([]);
-    this.photosSubject.next([]);
-  }
-
-  /**
-   * Clear all favorites from memory and localStorage
-   */
-  clearAllFavorites(): void {
-    const photos = this.photosSignal();
-    const updatedPhotos = photos.map(photo => ({ ...photo, isFavorite: false }));
-
-    this.photosSignal.set(updatedPhotos);
-    this.photosSubject.next(updatedPhotos);
-
-    this.favoritesSignal.set([]);
-    this.favoritesSubject.next([]);
-    localStorage.removeItem(this.STORAGE_KEY);
   }
 }

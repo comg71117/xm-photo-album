@@ -63,25 +63,13 @@ export class ImageViewComponent implements OnInit {
   }
 
   /**
-   * Navigate back to gallery
+   * Remove photo from favorites and navigate back
    */
-  goBack(): void {
-    this.router.navigate(['/']);
-  }
-
-  /**
-   * Toggle favorite status
-   */
-  toggleFavorite(): void {
+  removeFromFavorites(): void {
     const currentPhoto = this.photo();
     if (!currentPhoto) return;
 
     this.photoService.toggleFavorite(currentPhoto.id);
-
-    // Update local photo state
-    this.photo.set({
-      ...currentPhoto,
-      isFavorite: !currentPhoto.isFavorite
-    });
+    this.router.navigate(['/favorites']);
   }
 }

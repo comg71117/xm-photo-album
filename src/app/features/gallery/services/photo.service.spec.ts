@@ -120,25 +120,6 @@ describe('PhotoService', () => {
     expect(favorites[0].id).toBe('789');
   });
 
-  it('should clear all favorites', () => {
-    const mockPhoto: IPhoto = {
-      id: '999',
-      url: 'https://picsum.photos/id/999/300/300',
-      isFavorite: true
-    };
-
-    service['favoritesSignal'].set([mockPhoto]);
-    service['favoritesSubject'].next([mockPhoto]);
-    service['photosSignal'].set([mockPhoto]);
-    service['photosSubject'].next([mockPhoto]);
-    localStorage.setItem('photo_favorites', JSON.stringify([mockPhoto]));
-
-    service.clearAllFavorites();
-
-    const favorites = service.getFavoritesSignal()();
-    expect(favorites.length).toBe(0);
-    expect(localStorage.getItem('photo_favorites')).toBeNull();
-  });
 
   it('should handle API errors gracefully', (done) => {
     service.fetchRandomPhoto().subscribe(photo => {

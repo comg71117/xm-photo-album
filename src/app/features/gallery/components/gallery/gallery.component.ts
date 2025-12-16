@@ -55,14 +55,4 @@ export class GalleryComponent implements OnInit {
       verticalPosition: 'bottom'
     });
   }
-
-  /**
-   * Clear all cached photos (for development/testing)
-   * Call this from browser console: window['ng'].getComponent($0).clearCache()
-   */
-  clearCache(): void {
-    this.photoService.clearAllPhotos();
-    console.log('Cache cleared. Reloading photos...');
-    this.loadPhotos();
-  }
 }
