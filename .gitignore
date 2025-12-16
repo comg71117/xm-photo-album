@@ -1,17 +1,12 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# Compiled output
 /dist
 /tmp
 /out-tsc
 /bazel-out
 
-# Node
 /node_modules
 npm-debug.log
 yarn-error.log
 
-# IDEs and editors
 .idea/
 .idea/*
 .project
@@ -22,7 +17,6 @@ yarn-error.log
 *.sublime-workspace
 .idea/.gitignore
 
-# Visual Studio Code
 .vscode/
 .vscode/*
 !.vscode/settings.json
@@ -31,7 +25,6 @@ yarn-error.log
 !.vscode/extensions.json
 .history/*
 
-# Miscellaneous
 /.angular/cache
 .sass-cache/
 /connect.lock
@@ -39,7 +32,7 @@ yarn-error.log
 /libpeerconnection.log
 testem.log
 /typings
+xm-task-images/
 
-# System files
 .DS_Store
 Thumbs.db
