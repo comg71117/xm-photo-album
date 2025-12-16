@@ -1,0 +1,68 @@
+@import '../../../../../../assets/styles.scss';
+
+.list-view-container {
+  @include container;
+  padding: $spacing-xl $spacing-lg;
+}
+
+.photo-grid {
+  @include grid-responsive(1, 2, 4, $spacing-lg);
+  margin-bottom: $spacing-xl;
+
+  @include respond-to(sm) {
+    gap: $spacing-xl;
+  }
+}
+
+.photo-card {
+  @include card;
+  @include transition(transform, 0.3s, ease);
+  overflow: hidden;
+  padding: 0;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.photo-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  @include aspect-ratio(1, 1);
+  object-fit: cover;
+  background-color: $color-border;
+}
+
+mat-card-content {
+  padding: $spacing-md;
+}
+
+.photo-actions {
+  @include flex-between;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.photo-id {
+  font-size: 0.875rem;
+  color: $color-text-secondary;
+  font-weight: 500;
+}
+
+.load-more-container {
+  @include flex-center;
+  padding: $spacing-xl 0;
+}
+
+.load-more-button {
+  padding: $spacing-md $spacing-xl;
+  font-size: 1rem;
+  font-weight: 500;
+
+  mat-icon {
+    margin-right: $spacing-sm;
+  }
+}
+
