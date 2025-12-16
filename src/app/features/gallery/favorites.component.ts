@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-favorites',
+  selector: 'xm-favorites',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './favorites.component.html',
@@ -11,4 +11,3 @@ import { CommonModule } from '@angular/common';
 export class FavoritesComponent {
 
 }
-

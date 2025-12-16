@@ -3,7 +3,7 @@ import {RouterOutlet} from '@angular/router';
 import {NavigationHeaderComponent} from "./features/layout/navigation-header/navigation-header.component";
 
 @Component({
-    selector: 'app-root',
+    selector: 'xm-app-root',
     imports: [RouterOutlet, NavigationHeaderComponent],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss'

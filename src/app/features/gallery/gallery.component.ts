@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-gallery',
+  selector: 'xm-gallery',
   standalone: true,
   imports: [CommonModule],
   templateUrl: './gallery.component.html',
@@ -11,4 +11,3 @@ import { CommonModule } from '@angular/common';
 export class GalleryComponent {
 
 }
-
