@@ -1,4 +1,5 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, DestroyRef } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,6 +25,7 @@ export class ImageViewComponent implements OnInit {
   private photoService = inject(PhotoService);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private destroyRef = inject(DestroyRef);
 
   photo = signal<IPhoto | null>(null);
   isLoading = signal<boolean>(true);
@@ -48,17 +50,19 @@ export class ImageViewComponent implements OnInit {
     this.isLoading.set(true);
     this.error.set(null);
 
-    this.photoService.fetchPhotoById(photoId).subscribe({
-      next: (photo) => {
-        this.photo.set(photo);
-        this.isLoading.set(false);
-      },
-      error: (err) => {
-        console.error('Error loading photo:', err);
-        this.error.set('Failed to load photo. Please try again.');
-        this.isLoading.set(false);
-      }
-    });
+    this.photoService.fetchPhotoById(photoId)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (photo) => {
+          this.photo.set(photo);
+          this.isLoading.set(false);
+        },
+        error: (err) => {
+          console.error('Error loading photo:', err);
+          this.error.set('Failed to load photo. Please try again.');
+          this.isLoading.set(false);
+        }
+      });
   }
 
   /**
