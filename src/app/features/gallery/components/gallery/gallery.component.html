@@ -1,6 +1,7 @@
 <div class="gallery-container">
   <h2>All Photos</h2>
-  <div class="gallery-grid">
-  </div>
+  <xm-list-view
+    [photos]="photos()"
+    (loadMore)="onLoadMore()"
+  />
 </div>
-

@@ -4,7 +4,7 @@
       <mat-card class="photo-card">
         <img
           mat-card-image
-          ngSrc="photo.url"
+          [src]="photo.url"
           [alt]="'Photo ' + photo.id"
           class="photo-image"
           loading="lazy"
@@ -37,4 +37,3 @@
     </button>
   </div>
 </div>
-

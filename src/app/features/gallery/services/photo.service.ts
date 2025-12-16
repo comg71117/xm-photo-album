@@ -1,5 +1,5 @@
 import { Injectable, signal, Signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { delay, map, catchError } from 'rxjs/operators';
 import { IPhoto } from '../../../shared/model/photo.interface';
@@ -8,9 +8,11 @@ import { IPhoto } from '../../../shared/model/photo.interface';
   providedIn: 'root'
 })
 export class PhotoService {
-  private readonly PICSUM_BASE_URL = 'https://picsum.photos/200/300/';
+  private readonly PICSUM_BASE_URL = 'https://picsum.photos';
   private readonly STORAGE_KEY = 'photo_favorites';
   private readonly PHOTOS_KEY = 'photo_gallery';
+  private readonly IMAGE_WIDTH = 300;
+  private readonly IMAGE_HEIGHT = 300;
 
   // Signal-based state for reactivity
   private photosSignal = signal<IPhoto[]>([]);
@@ -45,26 +47,34 @@ export class PhotoService {
 
   /**
    * Fetch a random photo from Picsum API
-   * Extracts the image ID from the redirected URL
+   * Extracts the image ID from the hash parameter in the redirected URL
    * Adds a random delay (200-300ms) to emulate real-world API latency
    */
   fetchRandomPhoto(): Observable<IPhoto> {
-    const width = 300;
-    const height = 300;
-    const randomParam = Math.random(); // Cache busting
-    const url = `${this.PICSUM_BASE_URL}/${width}/${height}?random=${randomParam}`;
+    const randomParam = Date.now(); // Cache busting
+    const url = `${this.PICSUM_BASE_URL}/${this.IMAGE_WIDTH}/${this.IMAGE_HEIGHT}?random=${randomParam}`;
 
     // Use observe: 'response' to get the full HTTP response including redirected URL
     return this.http.get(url, {
       observe: 'response',
       responseType: 'blob'
     }).pipe(
-      map(response => {
+      map((response: HttpResponse<Blob>) => {
         // Extract ID from the redirected URL
-        // Format: https://picsum.photos/id/{ID}/300/300
+        // Format: https://fastly.picsum.photos/id/{ID}/300/300.jpg?hmac={HASH}
         const finalUrl = response.url || '';
-        const idMatch = finalUrl.match(/\/id\/(\d+)\//);
-        const photoId = idMatch ? idMatch[1] : this.generateFallbackId();
+
+        let photoId: string;
+
+        // Try to extract ID from URL path (e.g., /id/237/)
+        const idFromPath = finalUrl.match(/\/id\/(\d+)\//);
+        if (idFromPath) {
+          photoId = idFromPath[1];
+        } else {
+          // Try to extract from hash parameter as fallback
+          const hashMatch = finalUrl.match(/[?&]hmac=([^&]+)/);
+          photoId = hashMatch ? hashMatch[1] : this.generateFallbackId();
+        }
 
         // Create photo object
         const photo: IPhoto = {
@@ -79,9 +89,10 @@ export class PhotoService {
       catchError(error => {
         console.error('Error fetching photo:', error);
         // Return a fallback photo in case of error
+        const fallbackId = this.generateFallbackId();
         return of({
-          id: this.generateFallbackId(),
-          url: `${this.PICSUM_BASE_URL}/${width}/${height}`,
+          id: fallbackId,
+          url: `${this.PICSUM_BASE_URL}/${this.IMAGE_WIDTH}/${this.IMAGE_HEIGHT}`,
           isFavorite: false
         });
       })
@@ -98,7 +109,7 @@ export class PhotoService {
       photoRequests.push(this.fetchRandomPhoto());
     }
 
-    // Use a simple approach to collect all photos
+    // Collect all photos with proper completion handling
     return new Observable<IPhoto[]>(observer => {
       const photos: IPhoto[] = [];
       let completed = 0;
@@ -132,15 +143,13 @@ export class PhotoService {
    * Fetch a specific photo by ID
    */
   fetchPhotoById(id: string): Observable<IPhoto> {
-    const width = 300;
-    const height = 300;
-    const url = `${this.PICSUM_BASE_URL}/id/${id}/${width}/${height}`;
+    const url = `${this.PICSUM_BASE_URL}/id/${id}/${this.IMAGE_WIDTH}/${this.IMAGE_HEIGHT}`;
 
     return this.http.get(url, {
       observe: 'response',
       responseType: 'blob'
     }).pipe(
-      map(response => {
+      map((response: HttpResponse<Blob>) => {
         const photo: IPhoto = {
           id: id,
           url: response.url || url,
